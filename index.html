@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Keberagaman Indonesia - Wayground Style</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="theme-toggle" id="theme-btn" onclick="toggleTheme()">
+        <span id="theme-icon">🌙</span>
+    </div>
+
+    <div class="container">
+        <div id="login-screen" class="card hidden">
+            <h1>Login Quizizz Wayground</h1>
+            <p>Materi: Keberagaman Identitas di Indonesia</p>
+            <input type="text" id="group-name" placeholder="Nama Anggota Kelompok (Contoh: Budi, Siti, Andi)" required>
+            <button onclick="startQuiz()">Klik Start untuk Mulai</button>
+            <p class="note">Waktu: 2 menit per soal. Total 10 soal.</p>
+        </div>
+
+        <div id="quiz-screen" class="card">
+            <div class="quiz-header">
+                <span id="timer">02:00</span>
+                <span id="progress">Soal 1/10</span>
+            </div>
+
+            <h2 id="question-text">Perhatikan gambar berikut. Seret jawaban yang paling tepat!</h2>
+
+            <div class="quiz-body">
+                <div class="image-container">
+                    <img id="question-image" src="https://via.placeholder.com/400x250?text=Gambar+Budaya"
+                        alt="Budaya Indonesia">
+                </div>
+
+                <div id="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    Seret jawaban ke sini (Drop Here)
+                </div>
+            </div>
+
+            <div id="options-container" class="options-grid">
+            </div>
+        </div>
+
+        <div id="result-screen" class="card hidden">
+            <h1>Hasil Kuis</h1>
+            <p id="final-score">Skor Anda: 0/100</p>
+            <div id="answers-summary"></div>
+            <button onclick="location.reload()">Main Lagi</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
